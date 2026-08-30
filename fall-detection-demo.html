@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakshak — Fall Detection Demo</title>
+<meta name="description" content="Live in-browser fall-detection demo using MoveNet pose estimation — tracks hip and shoulder height to spot a real fall and gives a cancel window before alerting.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+
+  <div class="offline-ai-badge" role="note">
+    <span class="offline-ai-badge-dot" aria-hidden="true"></span>
+    Live On-Device AI Demo — No Data Leaves This Browser
+  </div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <span class="brand-name">RAKSHAK</span>
+        <span class="brand-sub">Fall Detection Demo</span>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav-link" href="index.html">Overview</a>
+      <a class="site-nav-link" href="stranger-alert-demo.html">Stranger Alert Demo</a>
+      <a class="site-nav-link is-active" href="fall-detection-demo.html">Fall Watch Demo</a>
+      <a class="site-nav-link" href="documents.html">Documents</a>
+    </nav>
+  </header>
+
+  <div class="hazard-rule" role="presentation"></div>
+
+  <main class="page">
+
+    <section class="hero" style="padding-top: 32px; gap: 12px;">
+      <div class="hero-eyebrow-row">
+        <div class="demo-mode-badge" role="note">
+          <span class="demo-mode-dot" aria-hidden="true"></span>
+          Software Demo — MoveNet Pose Model Running Locally In Your Browser
+        </div>
+      </div>
+      <h1 class="hero-title" style="font-size: clamp(26px, 4vw, 38px);">Watching hip and shoulder height, not just movement.</h1>
+      <p class="hero-pitch">This demo tracks 17 body keypoints in real time and looks specifically for the signature of a real fall — a rapid drop followed by staying low and still — so it doesn't confuse a fall with someone sitting or lying down on purpose, which happens far more gradually.</p>
+    </section>
+
+    <section class="demo-layout" aria-label="Fall detection demo">
+
+      <div class="demo-panel">
+        <div class="demo-panel-head">
+          <span class="panel-eyebrow">LIVE FEED</span>
+          <h2 class="panel-title">Camera + Skeleton Overlay</h2>
+          <span class="model-load-note" id="model-load-note">
+            <span class="spinner" aria-hidden="true"></span>
+            Loading MoveNet pose model…
+          </span>
+        </div>
+
+        <div class="camera-wrap">
+          <video id="video" autoplay muted playsinline></video>
+          <canvas id="overlay-canvas"></canvas>
+          <div class="camera-placeholder" id="camera-placeholder">
+            <span>📷</span>
+            <span>Camera is off. Click "Start Camera" to begin — step back so your full upper body is visible.</span>
+          </div>
+        </div>
+
+        <div class="camera-permission-help" id="camera-permission-help" role="alert">
+          <strong>Camera access isn't available.</strong> This can happen if your browser or device blocked the permission prompt.
+          <ul>
+            <li>Check for a camera icon in the address bar and allow access, then reload the page.</li>
+            <li>Make sure no other app is currently using the camera.</li>
+            <li>If this device has no camera, the "How It Decides" panel on the right still explains the full fall-detection logic.</li>
+          </ul>
+        </div>
+
+        <div class="camera-actions">
+          <button type="button" class="btn btn-primary" id="start-camera-btn">Start Camera</button>
+          <button type="button" class="btn btn-secondary" id="stop-camera-btn" disabled>Stop Camera</button>
+        </div>
+
+        <div class="status-readout" id="status-readout" data-state="disarmed">
+          <span class="status-readout-led" aria-hidden="true"></span>
+          <div class="status-readout-copy">
+            <span class="status-readout-label">Fall Watch Status</span>
+            <span class="status-readout-value" id="status-value">IDLE</span>
+          </div>
+        </div>
+
+        <div class="countdown-banner" id="countdown-banner" role="alertdialog" aria-labelledby="countdown-title">
+          <div class="countdown-ring-wrap">
+            <svg class="countdown-ring" viewBox="0 0 56 56">
+              <circle class="countdown-ring-track" cx="28" cy="28" r="24" />
+              <circle class="countdown-ring-fill" id="countdown-ring-fill" cx="28" cy="28" r="24" />
+            </svg>
+            <span class="countdown-number" id="countdown-number">10</span>
+          </div>
+          <div class="countdown-copy">
+            <span class="countdown-title" id="countdown-title">Possible Fall Detected</span>
+            <span class="countdown-sub" id="countdown-sub">Alerting caregiver in 10s — tap Cancel if this is a false alarm</span>
+          </div>
+          <button type="button" class="countdown-cancel" id="countdown-cancel-btn">Cancel</button>
+        </div>
+
+        <button type="button" class="btn btn-secondary" id="reset-demo-btn">Reset Demo</button>
+      </div>
+
+      <div class="demo-panel">
+        <div class="demo-panel-head">
+          <span class="panel-eyebrow">HOW IT DECIDES</span>
+          <h2 class="panel-title">Fall Logic</h2>
+        </div>
+        <ol style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:12px; font-size:13px; color:var(--text-dim); line-height:1.55;">
+          <li><strong style="color:var(--text)">Track:</strong> the average vertical position of the shoulder and hip keypoints is recorded every frame.</li>
+          <li><strong style="color:var(--text)">Rapid drop:</strong> a sudden downward jump within a fraction of a second — much faster than sitting or lying down — arms the fall check.</li>
+          <li><strong style="color:var(--text)">Stays low & still:</strong> the pose has to remain low and largely motionless for about two seconds afterward, ruling out a quick bend or a stumble that's recovered from.</li>
+          <li><strong style="color:var(--text)">Cancel window:</strong> a 10-second countdown gives the person a chance to tap Cancel before the alert cascade fires — real elderly-care systems always include this to avoid alarm fatigue.</li>
+        </ol>
+
+        <div>
+          <span class="panel-eyebrow" style="display:block; margin-bottom:8px;">KEYPOINT CONFIDENCE</span>
+          <div id="keypoint-readout" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); line-height: 1.8;">
+            Start the camera to see live tracking confidence.
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="demo-panel" aria-label="Action log" style="margin-top: 4px;">
+      <div class="demo-panel-head">
+        <span class="panel-eyebrow">LOG</span>
+        <h2 class="panel-title">Action Log</h2>
+      </div>
+      <ul class="log-list" id="action-log">
+        <li class="log-empty">No events yet — start the camera to begin tracking.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>Rakshak Fall Detection Demo — MoveNet pose model running locally · no video leaves your browser</span>
+  </footer>
+
+  <script src="js/tf.min.js"></script>
+  <script src="js/shared-alert-cascade.js"></script>
+  <script src="js/fall-detection.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakshak — Stranger Alert Demo</title>
+<meta name="description" content="Live in-browser stranger-detection demo — enroll known faces, arm the system, and watch the Kavach alert cascade fire on an unrecognized face.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+
+  <div class="offline-ai-badge" role="note">
+    <span class="offline-ai-badge-dot" aria-hidden="true"></span>
+    Live On-Device AI Demo — No Data Leaves This Browser
+  </div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <span class="brand-name">RAKSHAK</span>
+        <span class="brand-sub">Stranger Alert Demo</span>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav-link" href="index.html">Overview</a>
+      <a class="site-nav-link is-active" href="stranger-alert-demo.html">Stranger Alert Demo</a>
+      <a class="site-nav-link" href="fall-detection-demo.html">Fall Watch Demo</a>
+      <a class="site-nav-link" href="documents.html">Documents</a>
+    </nav>
+  </header>
+
+  <div class="hazard-rule" role="presentation"></div>
+
+  <main class="page">
+
+    <section class="hero" style="padding-top: 32px; gap: 12px;">
+      <div class="hero-eyebrow-row">
+        <div class="demo-mode-badge" role="note">
+          <span class="demo-mode-dot" aria-hidden="true"></span>
+          Software Demo — Runs Entirely In Your Browser
+        </div>
+      </div>
+      <h1 class="hero-title" style="font-size: clamp(26px, 4vw, 38px);">Enroll a face, arm the system, then step out of frame.</h1>
+      <p class="hero-pitch">This is the real detection model, not a mockup — face-api.js runs locally on your machine. Enroll yourself as a known person below, arm the system, then have someone else (or a photo on your phone) walk into frame to see the alert fire.</p>
+    </section>
+
+    <section class="demo-layout" aria-label="Stranger alert demo">
+
+      <div class="demo-panel">
+        <div class="demo-panel-head">
+          <span class="panel-eyebrow">LIVE FEED</span>
+          <h2 class="panel-title">Camera</h2>
+          <span class="model-load-note" id="model-load-note">
+            <span class="spinner" aria-hidden="true"></span>
+            Loading detection models…
+          </span>
+        </div>
+
+        <div class="camera-wrap">
+          <video id="video" autoplay muted playsinline></video>
+          <canvas id="overlay-canvas"></canvas>
+          <div class="camera-placeholder" id="camera-placeholder">
+            <span>📷</span>
+            <span>Camera is off. Click "Start Camera" to begin — you'll be asked for permission.</span>
+          </div>
+        </div>
+
+        <div class="camera-permission-help" id="camera-permission-help" role="alert">
+          <strong>Camera access isn't available.</strong> This can happen if your browser or device blocked the permission prompt.
+          <ul>
+            <li>Check for a camera icon in the address bar and allow access, then reload the page.</li>
+            <li>Make sure no other app is currently using the camera.</li>
+            <li>If this device has no camera, the rest of the site — including the architecture overview and fall detection demo's logic panel — still works without it.</li>
+          </ul>
+        </div>
+
+        <div class="camera-actions">
+          <button type="button" class="btn btn-primary" id="start-camera-btn">Start Camera</button>
+          <button type="button" class="btn btn-secondary" id="stop-camera-btn" disabled>Stop Camera</button>
+        </div>
+
+        <div class="status-readout" id="status-readout" data-state="disarmed">
+          <span class="status-readout-led" aria-hidden="true"></span>
+          <div class="status-readout-copy">
+            <span class="status-readout-label">System Status</span>
+            <span class="status-readout-value" id="status-value">DISARMED</span>
+          </div>
+        </div>
+
+        <div class="arm-toggle-row">
+          <div class="arm-toggle-copy">
+            <span class="arm-toggle-title">Arm System</span>
+            <span class="arm-toggle-sub">Starts continuous scanning against enrolled faces</span>
+          </div>
+          <button type="button" class="toggle-btn" id="arm-toggle" data-active="false" aria-pressed="false" disabled>
+            <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+            <span class="toggle-btn-label" id="arm-toggle-label">OFF</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-secondary" id="disarm-reset-btn">Disarm / Reset</button>
+      </div>
+
+      <div class="demo-panel">
+        <div class="demo-panel-head">
+          <span class="panel-eyebrow">ENROLLMENT</span>
+          <h2 class="panel-title">Known People</h2>
+        </div>
+
+        <div class="enroll-name-field">
+          <label for="enroll-name">Name</label>
+          <input type="text" id="enroll-name" placeholder="e.g. Priya" maxlength="40">
+        </div>
+
+        <div>
+          <span class="arm-toggle-sub" style="display:block; margin-bottom:8px;">Capture 2–3 snapshots from slightly different angles</span>
+          <div class="capture-strip" id="capture-strip">
+            <div class="capture-slot" data-slot="0"><span class="capture-slot-empty">1</span></div>
+            <div class="capture-slot" data-slot="1"><span class="capture-slot-empty">2</span></div>
+            <div class="capture-slot" data-slot="2"><span class="capture-slot-empty">3</span></div>
+          </div>
+        </div>
+
+        <div class="camera-actions">
+          <button type="button" class="btn btn-secondary" id="capture-btn" disabled>Capture Snapshot</button>
+          <button type="button" class="btn btn-primary" id="save-known-btn" disabled>Save as Known Person</button>
+        </div>
+
+        <div>
+          <span class="panel-eyebrow" style="display:block; margin-bottom:8px;">ENROLLED</span>
+          <ul class="enrolled-list" id="enrolled-list">
+            <li class="enrolled-empty">No one enrolled yet.</li>
+          </ul>
+        </div>
+
+        <div class="privacy-note">
+          <span class="privacy-note-icon" aria-hidden="true">🔒</span>
+          <span>All face captures and recognition data stay in this browser tab's memory only. Nothing is uploaded or saved to disk, and everything is cleared the moment you refresh or close this page.</span>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="demo-panel" aria-label="Action log" style="margin-top: 4px;">
+      <div class="demo-panel-head">
+        <span class="panel-eyebrow">LOG</span>
+        <h2 class="panel-title">Action Log</h2>
+      </div>
+      <ul class="log-list" id="action-log">
+        <li class="log-empty">No events yet — arm the system to begin scanning.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>Rakshak Stranger Alert Demo — face-api.js running locally, offline-capable · no data leaves your browser</span>
+  </footer>
+
+  <script src="js/face-api.min.js"></script>
+  <script src="js/shared-alert-cascade.js"></script>
+  <script src="js/stranger-alert.js"></script>
+</body>
+</html>

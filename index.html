@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakshak — Smart Home Guardian</title>
+<meta name="description" content="Rakshak — one camera, two on-device AI models, watching for strangers and falls at once. Part of the Kavach safety family.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="offline-ai-badge" role="note">
+    <span class="offline-ai-badge-dot" aria-hidden="true"></span>
+    Live On-Device AI Demo — No Data Leaves This Browser
+  </div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <span class="brand-name">RAKSHAK</span>
+        <span class="brand-sub">Smart Home Guardian</span>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav-link is-active" href="index.html">Overview</a>
+      <a class="site-nav-link" href="stranger-alert-demo.html">Stranger Alert Demo</a>
+      <a class="site-nav-link" href="fall-detection-demo.html">Fall Watch Demo</a>
+      <a class="site-nav-link" href="documents.html">Documents</a>
+    </nav>
+  </header>
+
+  <div class="hazard-rule" role="presentation"></div>
+
+  <main class="page">
+
+    <section class="hero">
+      <div class="hero-eyebrow-row">
+        <div class="demo-mode-badge" role="note">
+          <span class="demo-mode-dot" aria-hidden="true"></span>
+          Software Demo — Live In-Browser, No Hardware Needed
+        </div>
+      </div>
+      <h1 class="hero-title">One camera. Two watchful eyes. <span class="accent">Zero blind spots.</span></h1>
+      <p class="hero-pitch">Rakshak turns a single home camera into both a security guard and a caregiver — spotting unrecognized faces and dangerous falls from the same feed, so a household doesn't need two separate gadgets to cover two separate fears.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="stranger-alert-demo.html">Try Stranger Alert Demo →</a>
+        <a class="btn btn-secondary" href="fall-detection-demo.html">Try Fall Watch Demo →</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="problem-heading">
+      <div class="section-head">
+        <span class="panel-eyebrow">THE PROBLEM</span>
+        <h2 class="section-title" id="problem-heading">Two risks, rarely covered by the same device</h2>
+        <p class="section-desc">Homes with elderly members or people living alone carry a security risk and a safety risk at the same time — but most products only ever solve one of them.</p>
+      </div>
+      <div class="problem-grid">
+        <article class="problem-card">
+          <span class="problem-icon" aria-hidden="true">🏠</span>
+          <h3>Living alone, unmonitored</h3>
+          <p>An elderly parent or a person living independently often has no one nearby to notice when something's wrong — a stranger at the door or a bad fall can go unnoticed for hours.</p>
+        </article>
+        <article class="problem-card">
+          <span class="problem-icon" aria-hidden="true">🚨</span>
+          <h3>Wearables fail when it matters most</h3>
+          <p>Panic pendants and fall-detection watches only work if the wearer has it on, is conscious, and can reach or press it — precisely the conditions that often aren't met during a real fall.</p>
+        </article>
+        <article class="problem-card">
+          <span class="problem-icon" aria-hidden="true">🔓</span>
+          <h3>Break-ins going unnoticed</h3>
+          <p>An unfamiliar person entering a home when the resident is alone, asleep, or unable to respond quickly is a distinct threat from a fall — but both need the same fast alert chain.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-heading">
+      <div class="section-head">
+        <span class="panel-eyebrow">HOW RAKSHAK WORKS</span>
+        <h2 class="section-title" id="how-heading">One feed, two on-device AI models</h2>
+        <p class="section-desc">The same camera stream is read by two independent models at once — a face-recognition model watching for unknown people, and a pose-tracking model watching for falls — both feeding the same alert cascade.</p>
+      </div>
+
+      <div class="mode-split">
+
+        <div class="mode-col mode-col-teal">
+          <div class="mode-head">
+            <span class="mode-icon" aria-hidden="true">👁️</span>
+            <div>
+              <h3>Stranger Alert Mode</h3>
+              <span class="mode-tag">Face Recognition</span>
+            </div>
+          </div>
+          <div class="step-flow">
+            <div class="step-node">
+              <span class="step-badge" aria-hidden="true">1</span>
+              <span class="step-label">Detect</span>
+              <span class="step-note">A face enters the frame and is checked against known household faces.</span>
+            </div>
+            <span class="step-arrow" aria-hidden="true">→</span>
+            <div class="step-node">
+              <span class="step-badge" aria-hidden="true">2</span>
+              <span class="step-label">Confirm</span>
+              <span class="step-note">Unrecognized across consecutive frames, ruling out a bad angle or a visitor.</span>
+            </div>
+            <span class="step-arrow" aria-hidden="true">→</span>
+            <div class="step-node">
+              <span class="step-badge" aria-hidden="true">3</span>
+              <span class="step-label">Alert</span>
+              <span class="step-note">A snapshot and timestamp are pushed into the same alert cascade as a fall event.</span>
+            </div>
+          </div>
+          <div class="mode-body">
+            <p>Household members are enrolled once; anyone outside that set who lingers in frame triggers an unknown-person alert rather than a one-off false positive from a single misread frame.</p>
+          </div>
+        </div>
+
+        <div class="mode-col mode-col-amber">
+          <div class="mode-head">
+            <span class="mode-icon" aria-hidden="true">🧍</span>
+            <div>
+              <h3>Fall Watch Mode</h3>
+              <span class="mode-tag">Pose Tracking</span>
+            </div>
+          </div>
+          <div class="step-flow">
+            <div class="step-node">
+              <span class="step-badge" aria-hidden="true">1</span>
+              <span class="step-label">Detect</span>
+              <span class="step-note">Body keypoints are tracked frame-to-frame for posture and rate of movement.</span>
+            </div>
+            <span class="step-arrow" aria-hidden="true">→</span>
+            <div class="step-node">
+              <span class="step-badge" aria-hidden="true">2</span>
+              <span class="step-label">Confirm</span>
+              <span class="step-note">A sudden vertical drop followed by no recovery movement is checked against normal sitting or lying down.</span>
+            </div>
+            <span class="step-arrow" aria-hidden="true">→</span>
+            <div class="step-node">
+              <span class="step-badge" aria-hidden="true">3</span>
+              <span class="step-label">Alert</span>
+              <span class="step-note">No wearable to press — the same alert cascade fires automatically on confirmed non-recovery.</span>
+            </div>
+          </div>
+          <div class="mode-body">
+            <p>Because the trigger doesn't depend on the person doing anything, Fall Watch covers exactly the case wearables miss: someone unconscious, unable to reach a device, or too disoriented to act.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section aria-labelledby="arch-heading">
+      <div class="section-head">
+        <span class="panel-eyebrow">SYSTEM ARCHITECTURE</span>
+        <h2 class="section-title" id="arch-heading">One camera in, one alert cascade out</h2>
+        <p class="section-desc">Both modes share the same pipeline end-to-end — a single point of failure to test, and a single alert experience for the household to learn.</p>
+      </div>
+
+      <div class="arch-panel">
+        <div class="arch-flow">
+          <div class="arch-node">
+            <span class="arch-node-icon" aria-hidden="true">📷</span>
+            <span class="arch-node-label">Camera</span>
+            <span class="arch-node-sub">Single feed</span>
+          </div>
+          <span class="arch-arrow" aria-hidden="true">→</span>
+          <div class="arch-node arch-node-hub">
+            <span class="arch-node-icon" aria-hidden="true">🧠</span>
+            <span class="arch-node-label">On-Device AI</span>
+            <span class="arch-node-sub">Face ID + Pose Model</span>
+          </div>
+          <span class="arch-arrow" aria-hidden="true">→</span>
+          <div class="arch-node">
+            <span class="arch-node-icon" aria-hidden="true">⚠️</span>
+            <span class="arch-node-label">Event Confirmed</span>
+            <span class="arch-node-sub">Stranger or fall</span>
+          </div>
+        </div>
+
+        <div class="arch-cascade">
+          <span class="arch-cascade-label">Shared Alert Cascade</span>
+          <div class="cascade-flow">
+            <span class="cascade-node"><span class="cascade-dot" aria-hidden="true"></span>Local Buzzer</span>
+            <span class="cascade-arrow" aria-hidden="true">→</span>
+            <span class="cascade-node"><span class="cascade-dot" aria-hidden="true"></span>SMS</span>
+            <span class="cascade-arrow" aria-hidden="true">→</span>
+            <span class="cascade-node"><span class="cascade-dot" aria-hidden="true"></span>Telegram + Snapshot</span>
+            <span class="cascade-arrow" aria-hidden="true">→</span>
+            <span class="cascade-node"><span class="cascade-dot" aria-hidden="true"></span>Automated Call</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>Rakshak — part of the Kavach safety family · software demo, no hardware required</span>
+  </footer>
+
+</body>
+</html>
