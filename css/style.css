@@ -809,3 +809,313 @@ button:focus-visible {
 .doc-download:hover { filter: brightness(1.08); }
 .doc-download:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 .doc-download-icon { font-size: 12px; }
+
+/* ==========================================================================
+   Live Preview — looping two-column demo of both AI models firing into
+   the shared alert cascade. Pure CSS keyframe animation, no JS required.
+
+   Timing: both columns run on the same 6s cycle length so their alert
+   moments land at fixed, non-overlapping points in one shared 6s loop.
+   The right (Fall Watch) column carries a 1s animation-delay so it fires
+   after the left (Stranger Alert) column, as specified.
+     Left column alert / cascade feed  : ~47%-58% of the cycle (~2.8-3.5s)
+     Right column alert / cascade feed : ~83%-97% of the cycle (~5.0-5.8s)
+   ========================================================================== */
+
+.live-preview-split { margin-top: 4px; }
+
+.preview-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 4px 2px;
+}
+
+.preview-camera {
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* ---- Stranger Alert: scan track + three faces ---- */
+.preview-scan-track {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.preview-scan-bar {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: 2%;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--teal);
+  box-shadow: 0 0 8px var(--teal), 0 0 18px rgba(53, 224, 196, 0.35);
+  opacity: 0;
+  animation: preview-scan-sweep 6s ease-in-out infinite;
+}
+
+@keyframes preview-scan-sweep {
+  0%, 9%   { left: 2%;  opacity: 0; }
+  11%      { left: 2%;  opacity: 1; }
+  45%      { left: 90%; opacity: 1; }
+  48%, 100% { opacity: 0; }
+}
+
+.preview-face {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.preview-face-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 10px;
+  opacity: 0;
+}
+
+.preview-face-check {
+  background: var(--teal-dim);
+  border: 1px solid var(--teal);
+  color: var(--teal);
+}
+.preview-face[data-face="1"] .preview-face-check { animation: preview-face-check-1 6s ease-out infinite; }
+.preview-face[data-face="2"] .preview-face-check { animation: preview-face-check-2 6s ease-out infinite; }
+
+@keyframes preview-face-check-1 {
+  0%, 17%  { opacity: 0; transform: scale(0.5); }
+  20%      { opacity: 1; transform: scale(1); }
+  62%      { opacity: 1; }
+  70%, 100% { opacity: 0; }
+}
+@keyframes preview-face-check-2 {
+  0%, 27%  { opacity: 0; transform: scale(0.5); }
+  30%      { opacity: 1; transform: scale(1); }
+  62%      { opacity: 1; }
+  70%, 100% { opacity: 0; }
+}
+
+.preview-face-stranger {
+  animation: preview-face-alert-pulse 6s ease-in-out infinite;
+}
+@keyframes preview-face-alert-pulse {
+  0%, 40%   { border-color: var(--border); background: var(--surface-2); box-shadow: none; }
+  43%       { border-color: var(--red); background: rgba(255, 71, 87, 0.12); box-shadow: 0 0 12px rgba(255, 71, 87, 0.4); }
+  62%       { border-color: var(--red); background: rgba(255, 71, 87, 0.12); box-shadow: 0 0 12px rgba(255, 71, 87, 0.4); }
+  70%, 100% { border-color: var(--border); background: var(--surface-2); box-shadow: none; }
+}
+
+.preview-face-alert {
+  background: var(--red-dim);
+  border: 1px solid var(--red);
+  color: var(--red);
+  animation: preview-face-alert-badge 6s ease-out infinite;
+}
+@keyframes preview-face-alert-badge {
+  0%, 44%  { opacity: 0; transform: scale(0.4); }
+  47%      { opacity: 1; transform: scale(1); }
+  62%      { opacity: 1; }
+  70%, 100% { opacity: 0; }
+}
+
+/* ---- Fall Watch: figure that stands, drops, and stays flat ---- */
+.preview-fall-track {
+  position: relative;
+  width: 100%;
+  max-width: 200px;
+  height: 70px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.preview-figure {
+  display: inline-block;
+  font-size: 30px;
+  line-height: 1;
+  transform-origin: bottom center;
+  animation: preview-figure-fall 6s ease-in-out 1s infinite;
+}
+@keyframes preview-figure-fall {
+  0%, 35%   { transform: translateY(0) rotate(0deg); }
+  41%       { transform: translateY(20px) rotate(88deg); }
+  84%       { transform: translateY(20px) rotate(88deg); }
+  92%, 100% { transform: translateY(0) rotate(0deg); }
+}
+
+.preview-confirm-ring {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  border-radius: 50%;
+  border: 2px solid var(--amber);
+  opacity: 0;
+  animation: preview-confirm-ring 6s ease-in-out 1s infinite;
+}
+@keyframes preview-confirm-ring {
+  0%, 39%   { opacity: 0; transform: scale(0.8); }
+  44%       { opacity: 0.8; transform: scale(1); }
+  51%       { opacity: 0.15; transform: scale(1.3); }
+  57%       { opacity: 0.8; transform: scale(1); }
+  63%       { opacity: 0.15; transform: scale(1.3); }
+  66%, 100% { opacity: 0; transform: scale(1.3); }
+}
+
+.preview-fall-alert {
+  position: absolute;
+  top: 2px;
+  right: 28%;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--red-dim);
+  border: 1px solid var(--red);
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  opacity: 0;
+  animation: preview-fall-alert-badge 6s ease-out 1s infinite;
+}
+@keyframes preview-fall-alert-badge {
+  0%, 63%   { opacity: 0; transform: scale(0.4); }
+  66%       { opacity: 1; transform: scale(1); }
+  82%       { opacity: 1; }
+  90%, 100% { opacity: 0; }
+}
+
+/* ---- small "feeding into the cascade" indicator under each column ---- */
+.preview-feed-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  margin: 8px auto 0;
+  opacity: 0.25;
+}
+.preview-feed-dot.feed-teal { animation: preview-feed-pulse-teal 6s ease-in-out infinite; }
+.preview-feed-dot.feed-amber { animation: preview-feed-pulse-amber 6s ease-in-out 1s infinite; }
+
+@keyframes preview-feed-pulse-teal {
+  0%, 44%   { opacity: 0.25; background: var(--border); box-shadow: none; }
+  47%       { opacity: 1; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
+  58%       { opacity: 1; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
+  66%, 100% { opacity: 0.25; background: var(--border); box-shadow: none; }
+}
+@keyframes preview-feed-pulse-amber {
+  0%, 63%   { opacity: 0.25; background: var(--border); box-shadow: none; }
+  66%       { opacity: 1; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+  80%       { opacity: 1; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+  88%, 100% { opacity: 0.25; background: var(--border); box-shadow: none; }
+}
+
+/* ---- shared mini cascade indicator ---- */
+.mini-cascade {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-panel);
+  animation: mini-cascade-glow 6s ease-in-out infinite;
+}
+@keyframes mini-cascade-glow {
+  0%, 44%, 61%, 80%, 99%, 100% { box-shadow: var(--shadow-panel); border-color: var(--border); }
+  50%  { box-shadow: var(--shadow-panel), 0 0 20px rgba(255, 71, 87, 0.18); border-color: var(--red-dim); }
+  88%  { box-shadow: var(--shadow-panel), 0 0 20px rgba(255, 71, 87, 0.18); border-color: var(--red-dim); }
+}
+
+.mini-cascade-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  display: block;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.mini-cascade-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mini-cascade-node {
+  font-size: 17px;
+  color: var(--text-faint);
+  animation: mini-cascade-flash 6s ease-in-out infinite;
+}
+.mini-cascade-node:nth-child(1) { animation-delay: 0s; }
+.mini-cascade-node:nth-child(3) { animation-delay: 0.12s; }
+.mini-cascade-node:nth-child(5) { animation-delay: 0.24s; }
+.mini-cascade-node:nth-child(7) { animation-delay: 0.36s; }
+
+@keyframes mini-cascade-flash {
+  0%, 44%, 61%, 80%, 99%, 100% { color: var(--text-faint); filter: none; transform: scale(1); }
+  51% { color: var(--red); filter: drop-shadow(0 0 8px rgba(255, 71, 87, 0.7)); transform: scale(1.18); }
+  90% { color: var(--red); filter: drop-shadow(0 0 8px rgba(255, 71, 87, 0.7)); transform: scale(1.18); }
+}
+
+.mini-cascade-arrow {
+  color: var(--text-faint);
+  font-size: 13px;
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-scan-bar,
+  .preview-face-check-1,
+  .preview-face[data-face="1"] .preview-face-check,
+  .preview-face[data-face="2"] .preview-face-check,
+  .preview-face-stranger,
+  .preview-face-alert,
+  .preview-figure,
+  .preview-confirm-ring,
+  .preview-fall-alert,
+  .preview-feed-dot.feed-teal,
+  .preview-feed-dot.feed-amber,
+  .mini-cascade,
+  .mini-cascade-node {
+    animation: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .preview-scan-track,
+  .preview-fall-track { max-width: 220px; }
+}
