@@ -151,6 +151,74 @@
       </div>
     </section>
 
+    <section aria-labelledby="live-preview-heading">
+      <div class="section-head">
+        <span class="panel-eyebrow">SEE IT WORKING</span>
+        <h2 class="section-title" id="live-preview-heading">Both models, always watching</h2>
+        <p class="section-desc">A looping preview of the same logic shown above — the stranger check and the fall check run independently, and either one can trigger the shared cascade below.</p>
+      </div>
+      <div class="mode-split live-preview-split">
+        <div class="mode-col mode-col-teal">
+          <div class="mode-head">
+            <span class="mode-icon" aria-hidden="true">👁️</span>
+            <div>
+              <h3>Stranger Alert Mode</h3>
+              <span class="mode-tag">Face Recognition</span>
+            </div>
+          </div>
+          <div class="preview-stage" aria-hidden="true">
+            <span class="preview-camera">📷</span>
+            <div class="preview-scan-track">
+              <span class="preview-scan-bar"></span>
+              <div class="preview-face" data-face="1">
+                <span>🙂</span>
+                <span class="preview-face-badge preview-face-check">✓</span>
+              </div>
+              <div class="preview-face" data-face="2">
+                <span>🙂</span>
+                <span class="preview-face-badge preview-face-check">✓</span>
+              </div>
+              <div class="preview-face preview-face-stranger" data-face="3">
+                <span>🙂</span>
+                <span class="preview-face-badge preview-face-alert">!</span>
+              </div>
+            </div>
+            <span class="preview-feed-dot feed-teal"></span>
+          </div>
+        </div>
+        <div class="mode-col mode-col-amber">
+          <div class="mode-head">
+            <span class="mode-icon" aria-hidden="true">🧍</span>
+            <div>
+              <h3>Fall Watch Mode</h3>
+              <span class="mode-tag">Pose Tracking</span>
+            </div>
+          </div>
+          <div class="preview-stage" aria-hidden="true">
+            <span class="preview-camera">📷</span>
+            <div class="preview-fall-track">
+              <span class="preview-confirm-ring"></span>
+              <span class="preview-figure">🧍</span>
+              <span class="preview-fall-alert">!</span>
+            </div>
+            <span class="preview-feed-dot feed-amber"></span>
+          </div>
+        </div>
+      </div>
+      <div class="mini-cascade" aria-hidden="true">
+        <span class="mini-cascade-label">Shared Alert Cascade</span>
+        <div class="mini-cascade-row">
+          <span class="mini-cascade-node">🔔</span>
+          <span class="mini-cascade-arrow">→</span>
+          <span class="mini-cascade-node">💬</span>
+          <span class="mini-cascade-arrow">→</span>
+          <span class="mini-cascade-node">📨</span>
+          <span class="mini-cascade-arrow">→</span>
+          <span class="mini-cascade-node">📞</span>
+        </div>
+      </div>
+    </section>
+
     <section aria-labelledby="arch-heading">
       <div class="section-head">
         <span class="panel-eyebrow">SYSTEM ARCHITECTURE</span>
