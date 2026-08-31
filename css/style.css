@@ -330,6 +330,46 @@ img, svg { max-width: 100%; }
 }
 
 /* ==========================================================================
+   Hero live preview — compact teaser of the scan/fall widgets, sitting
+   right under the status bar so motion is visible before scrolling
+   ========================================================================== */
+.hero-preview {
+  margin-top: 18px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-preview-col {
+  flex: 1;
+  min-width: 220px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px 18px;
+  box-shadow: var(--shadow-panel);
+}
+
+.hero-preview-col-teal { border-top: 3px solid var(--teal); }
+.hero-preview-col-amber { border-top: 3px solid var(--amber); }
+
+.hero-preview-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 4px;
+}
+.hero-preview-col-teal .hero-preview-label { color: var(--teal); }
+.hero-preview-col-amber .hero-preview-label { color: var(--amber); }
+
+@media (max-width: 700px) {
+  .hero-preview { flex-direction: column; }
+}
+
+/* ==========================================================================
    Section scaffolding
    ========================================================================== */
 .section-head {
