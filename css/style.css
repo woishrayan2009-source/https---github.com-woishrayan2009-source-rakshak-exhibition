@@ -259,6 +259,77 @@ img, svg { max-width: 100%; }
 .btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
 /* ==========================================================================
+   Status bar — shared component, matches Sanjeevani's dispatch-grid strip
+   and Extingo's system-status strip (dot + eyebrow/value on the left,
+   caption on the right)
+   ========================================================================== */
+.status-bar {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-panel);
+}
+
+.status-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 8px rgba(53,224,196,0.7);
+  flex-shrink: 0;
+}
+.status-dot.is-alert {
+  background: var(--red);
+  box-shadow: 0 0 8px rgba(255,71,87,0.7);
+}
+
+.status-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.status-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.status-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: var(--teal);
+}
+.status-value.is-alert { color: var(--red); }
+
+.status-caption {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+@media (max-width: 560px) {
+  .status-bar { padding: 14px 16px; }
+  .status-caption { width: 100%; }
+}
+
+/* ==========================================================================
    Section scaffolding
    ========================================================================== */
 .section-head {
